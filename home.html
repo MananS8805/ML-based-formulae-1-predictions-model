@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Monaco GP Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary": "#fff9ef",
+              "on-tertiary-fixed-variant": "#00530e",
+              "on-tertiary-container": "#d9ffce",
+              "error-container": "#93000a",
+              "on-primary": "#680200",
+              "on-tertiary": "#003907",
+              "inverse-primary": "#c00500",
+              "on-surface": "#e4e1e9",
+              "on-primary-fixed-variant": "#930300",
+              "tertiary-fixed": "#72ff70",
+              "outline-variant": "#5e3f3a",
+              "outline": "#af8781",
+              "tertiary-container": "#00821c",
+              "primary-container": "#e10600",
+              "error": "#ffb4ab",
+              "surface-container": "#1f1f25",
+              "surface-container-lowest": "#0e0e13",
+              "surface": "#131318",
+              "surface-container-low": "#1b1b20",
+              "inverse-surface": "#e4e1e9",
+              "primary": "#ffb4a8",
+              "surface-dim": "#131318",
+              "surface-variant": "#35343a",
+              "primary-fixed": "#ffdad4",
+              "surface-container-high": "#2a292f",
+              "background": "#131318",
+              "on-background": "#e4e1e9",
+              "on-secondary": "#3a3000",
+              "tertiary-fixed-dim": "#00e639",
+              "on-tertiary-fixed": "#002203",
+              "on-primary-container": "#fff2f0",
+              "surface-tint": "#ffb4a8",
+              "on-primary-fixed": "#410100",
+              "secondary-fixed": "#ffe16d",
+              "surface-bright": "#39383e",
+              "tertiary": "#00e639",
+              "inverse-on-surface": "#303036",
+              "surface-container-highest": "#35343a",
+              "on-secondary-container": "#725f00",
+              "secondary-fixed-dim": "#e9c400",
+              "secondary-container": "#ffdb3c",
+              "on-surface-variant": "#e9bcb5",
+              "on-error": "#690005",
+              "on-secondary-fixed": "#221b00",
+              "on-error-container": "#ffdad6",
+              "primary-fixed-dim": "#ffb4a8",
+              "on-secondary-fixed-variant": "#544600"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .carbon-texture {
+            background-image: linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.02) 75%, transparent 75%, transparent);
+            background-size: 4px 4px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-white">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-[60] bg-[#131318] flex justify-between items-center w-full px-6 py-4 border-b border-[#5e3f3a]/15">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#E10600]" data-icon="speed">speed</span>
+<h1 class="font-['Space_Grotesk'] uppercase tracking-widest font-bold text-sm text-[#E10600]">
+                ⚡ MONACO GP — 🏁 QUALI: 2H 34M
+            </h1>
+</div>
+<button class="hover:bg-[#1f1f25] transition-colors p-2 rounded-lg active:scale-95 duration-150">
+<span class="material-symbols-outlined text-white opacity-60" data-icon="settings_input_component">settings_input_component</span>
+</button>
+</header>
+<main class="max-w-5xl mx-auto px-6 py-8 pb-32">
+<!-- Hero Section: Top Contenders -->
+<section class="mb-12">
+<div class="flex items-baseline gap-4 mb-6">
+<h2 class="font-headline font-black text-4xl uppercase tracking-tighter italic">LIVE TELEMETRY</h2>
+<div class="h-px flex-grow bg-outline-variant/20"></div>
+<span class="font-mono text-[10px] text-tertiary uppercase tracking-widest bg-tertiary/10 px-2 py-1 rounded">System Live</span>
+</div>
+<!-- Hero Card -->
+<div class="relative rounded-xl overflow-hidden border border-primary-container shadow-[0_0_20px_rgba(225,6,0,0.15)] carbon-texture bg-[#1A1A24] p-8">
+<div class="absolute top-0 right-0 p-4">
+<span class="font-mono text-[10px] text-white/40">PROBABILITY_MATRIX_v4.2</span>
+</div>
+<div class="space-y-8">
+<!-- VER -->
+<div class="flex items-center gap-6">
+<div class="flex items-center justify-center w-12 h-12 rounded-full bg-[#FFD700] text-surface font-black text-xl shadow-[0_0_15px_rgba(255,215,0,0.4)]">1</div>
+<div class="flex-grow">
+<div class="flex justify-between items-end mb-2">
+<div>
+<span class="font-headline font-black text-2xl tracking-tight">VER</span>
+<span class="ml-2 font-mono text-[10px] text-white/40 uppercase">ORACLE RED BULL RACING</span>
+</div>
+<span class="font-mono font-bold text-2xl text-[#FFD700]">67.4%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-lowest rounded-full overflow-hidden relative">
+<div class="h-full bg-gradient-to-r from-[#FFD700] to-primary-container" style="width: 67.4%"></div>
+<div class="absolute left-[67.4%] top-0 h-full w-0.5 bg-secondary shadow-[0_0_5px_white]"></div>
+</div>
+</div>
+</div>
+<!-- LEC -->
+<div class="flex items-center gap-6">
+<div class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-white/20 text-white/80 font-black text-xl">2</div>
+<div class="flex-grow">
+<div class="flex justify-between items-end mb-2">
+<div>
+<span class="font-headline font-black text-2xl tracking-tight">LEC</span>
+<span class="ml-2 font-mono text-[10px] text-white/40 uppercase">SCUDERIA FERRARI</span>
+</div>
+<span class="font-mono font-bold text-2xl text-tertiary">58.2%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-lowest rounded-full overflow-hidden relative">
+<div class="h-full bg-gradient-to-r from-tertiary to-tertiary-container" style="width: 58.2%"></div>
+<div class="absolute left-[58.2%] top-0 h-full w-0.5 bg-secondary shadow-[0_0_5px_white]"></div>
+</div>
+</div>
+</div>
+<!-- HAM -->
+<div class="flex items-center gap-6">
+<div class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-white/20 text-white/80 font-black text-xl">3</div>
+<div class="flex-grow">
+<div class="flex justify-between items-end mb-2">
+<div>
+<span class="font-headline font-black text-2xl tracking-tight">HAM</span>
+<span class="ml-2 font-mono text-[10px] text-white/40 uppercase">MERCEDES-AMG PETRONAS</span>
+</div>
+<span class="font-mono font-bold text-2xl text-tertiary">42.1%</span>
+</div>
+<div class="h-3 w-full bg-surface-container-lowest rounded-full overflow-hidden relative">
+<div class="h-full bg-gradient-to-r from-tertiary to-tertiary-container" style="width: 42.1%"></div>
+<div class="absolute left-[42.1%] top-0 h-full w-0.5 bg-secondary shadow-[0_0_5px_white]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Challengers Section -->
+<section>
+<div class="flex items-baseline gap-4 mb-6">
+<h2 class="font-headline font-bold text-xl uppercase tracking-widest text-white/60">Challengers</h2>
+<div class="h-px flex-grow bg-outline-variant/10"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- ALO -->
+<div class="bg-[#141418] p-6 rounded-lg border border-white/5 hover:border-primary-container/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="block font-headline font-black text-xl">ALO</span>
+<span class="font-mono text-[9px] text-white/30 uppercase">ASTON MARTIN COGNIZANT</span>
+</div>
+<span class="font-mono text-xl font-bold group-hover:text-tertiary transition-colors">38.9%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 38.9%"></div>
+</div>
+</div>
+<!-- PER -->
+<div class="bg-[#141418] p-6 rounded-lg border border-white/5 hover:border-primary-container/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="block font-headline font-black text-xl">PER</span>
+<span class="font-mono text-[9px] text-white/30 uppercase">ORACLE RED BULL RACING</span>
+</div>
+<span class="font-mono text-xl font-bold group-hover:text-tertiary transition-colors">35.2%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 35.2%"></div>
+</div>
+</div>
+<!-- SAI -->
+<div class="bg-[#141418] p-6 rounded-lg border border-white/5 hover:border-primary-container/30 transition-all group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="block font-headline font-black text-xl">SAI</span>
+<span class="font-mono text-[9px] text-white/30 uppercase">SCUDERIA FERRARI</span>
+</div>
+<span class="font-mono text-xl font-bold group-hover:text-tertiary transition-colors">31.8%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary" style="width: 31.8%"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Track Insight Asymmetric Block -->
+<section class="mt-12 grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 bg-surface-container rounded-lg p-6 relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover opacity-10 mix-blend-overlay" data-alt="top-down blueprint of the Monaco GP street circuit track layout with high-tech neon data overlays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUpFcDg1SHJ8z22s1LR6SRxlWQW3pBowaQhBk446HQqrNRAELiu4UqpEG-Ourk0GcP7xyGGDMz9bWMI7fx7YuhM_skFSOHTY79ia4a41NnwSa9465gQs5KgGZQ5X76Rn4DtfDs1haeQdqFVTB5GLtYnoaQqcz60uYLHCffTH7gV6SdU5ohcV55RiUI4R9cDmNGrWQgaHTWj9f1MqIIw427bFLF01x0ng1hu9BCYtY1Yi54-4FIIPvZ-n7MpQQAxQSkxFuuNLKhhVA"/>
+<h3 class="font-headline font-bold text-lg mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="query_stats">query_stats</span>
+                    CIRCUIT TELEMETRY: MONTE CARLO
+                </h3>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="bg-surface-container-lowest p-3 rounded">
+<span class="block text-[10px] text-white/40 uppercase font-mono">T1 Sector</span>
+<span class="font-mono text-lg font-bold text-tertiary">22.1s</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded">
+<span class="block text-[10px] text-white/40 uppercase font-mono">Top Speed</span>
+<span class="font-mono text-lg font-bold">294 <span class="text-xs font-normal">km/h</span></span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded">
+<span class="block text-[10px] text-white/40 uppercase font-mono">Avg Temp</span>
+<span class="font-mono text-lg font-bold">28.4°C</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded">
+<span class="block text-[10px] text-white/40 uppercase font-mono">G-Force Max</span>
+<span class="font-mono text-lg font-bold">4.8g</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container/10 border border-primary-container/20 rounded-lg p-6">
+<h3 class="font-headline font-bold text-lg mb-2 uppercase italic text-primary-container">Critical Alert</h3>
+<p class="text-sm text-white/70 leading-relaxed mb-4">High tire degradation observed in FP3. Strategy shifting toward aggressive one-stop window between laps 22-26.</p>
+<button class="w-full bg-primary-container text-on-primary-container font-headline font-bold py-2 rounded shadow-[0_0_10px_rgba(225,6,0,0.3)] active:translate-y-[2px] transition-all">
+                    VIEW STRATEGY
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-[#131318]/90 backdrop-blur-xl border-t border-[#5e3f3a]/20 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center justify-center text-[#E10600] bg-[#e10600]/10 rounded-lg py-1 px-4 shadow-[0_0_15px_rgba(225,6,0,0.2)] transition-all Active:translate-y-[-2px] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-['JetBrains_Mono'] text-[10px] font-bold tracking-tighter">PREDICTIONS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ffffff]/40 hover:text-[#ffffff] transition-all Active:translate-y-[-2px] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sports_score">sports_score</span>
+<span class="font-['JetBrains_Mono'] text-[10px] font-bold tracking-tighter">DRIVERS</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ffffff]/40 hover:text-[#ffffff] transition-all Active:translate-y-[-2px] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['JetBrains_Mono'] text-[10px] font-bold tracking-tighter">PROFILE</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#ffffff]/40 hover:text-[#ffffff] transition-all Active:translate-y-[-2px] duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="font-['JetBrains_Mono'] text-[10px] font-bold tracking-tighter">SETTINGS</span>
+</a>
+</nav>
+</body></html>
